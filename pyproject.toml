@@ -1,0 +1,26 @@
+[project]
+name = "well-event-to-work-order"
+version = "0.1.0"
+description = "Replay real oil-well telemetry, mark bad sensors, and later turn a named failure into a work order."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{ name = "Leander Steffan", email = "lenniekeris@gmail.com" }]
+dependencies = ["pyarrow>=14"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+well-event = "well_event.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
