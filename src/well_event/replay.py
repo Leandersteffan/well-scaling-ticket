@@ -47,6 +47,29 @@ def well_id_from_path(path: Path) -> str | None:
     return None
 
 
+def iter_stream(paths, tracker: QualityTracker | None = None):
+    """Play several files of one well as a single forward stream.
+
+    Overlapping seconds are played once. A gap is left as a gap. The quality
+    tracker carries across the join, and no later file is read before the
+    earlier seconds have been yielded.
+    """
+    paths = [Path(path) for path in paths]
+    if not paths:
+        return
+    well_ids = {well_id_from_path(path) for path in paths}
+    if len(well_ids) != 1 or None in well_ids:
+        raise ValueError("a stream must contain files from one well")
+    judge = tracker if tracker is not None else QualityTracker()
+    last: datetime | None = None
+    for path in paths:
+        for sample in iter_samples(path, judge):
+            if last is not None and sample.timestamp <= last:
+                continue
+            last = sample.timestamp
+            yield sample
+
+
 def iter_samples(path: Path, tracker: QualityTracker | None = None):
     table = pq.read_table(path)
     names = list(table.column_names)

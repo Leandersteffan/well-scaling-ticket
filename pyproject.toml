@@ -1,7 +1,7 @@
 [project]
 name = "well-event-to-work-order"
-version = "0.1.0"
-description = "Replay real oil-well telemetry, mark bad sensors, and later turn a named failure into a work order."
+version = "1.0.0"
+description = "Replay real oil-well telemetry, mark bad sensors, and raise one evidence-backed work order for scaling in the production choke."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
@@ -20,6 +20,9 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+well_event = ["page.html", "rule.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
