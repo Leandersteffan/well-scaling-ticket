@@ -88,6 +88,15 @@ The block below is the locked exam result. The rule was frozen before those file
 - Full tables: [EVALUATION.md](EVALUATION.md).
 <!-- results:end -->
 
+## Found after the evaluation
+
+After version 1 was published, the frozen rule was also played on 101 normal recordings that were already on disk but in no published table. The rule was not changed.
+
+- **One false ticket.** `WELL-00001`, 19 February 2017 at 17:14:42. The pressure climbed 0.031 MPa against a threshold of 0.025 MPa, on a stretch the experts marked as normal. It was the only one in about 122 hours in which the rule could have fired.
+- **A blind spot.** `WELL-00002` does not record `P-MON-CKP`, the one gauge this rule reads. No ticket can ever be written there, and the page does not say so.
+
+One event is too few for a rate, but a rule that writes a false ticket every few days per well is not ready for a field with thousands of wells.
+
 ## Not in this version
 
 - A second failure mode. Only mineral clogging of the outlet valve is detected.
